@@ -1,0 +1,25 @@
+{
+  "spacecraft": {
+    "name": "CARTOSAT-3",
+    "norad_id": 44804,
+    "operator": "ISRO",
+    "tle_line1": "1 44804U 19081A   24320.51234567  .00001842  00000-0  89412-4 0  9995",
+    "tle_line2": "2 44804  97.5024  28.4150 0010245 112.6410 247.5842 15.19124510275418"
+  },
+  "ground_targets": {
+    "ISTRAC_BENGALURU": {
+      "name": "ISTRAC Peenya, Bengaluru",
+      "lat_deg": 13.0358,
+      "lon_deg": 77.5126,
+      "alt_m": 920.0,
+      "min_elevation_deg": 15.0
+    },
+    "SDSC_SHAR": {
+      "name": "Satish Dhawan Space Centre SHAR, Sriharikota",
+      "lat_deg": 13.7199,
+      "lon_deg": 80.2304,
+      "alt_m": 10.0,
+      "min_elevation_deg": 15.0
+    }
+  }
+}
