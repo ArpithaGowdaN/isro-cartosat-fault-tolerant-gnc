@@ -1,0 +1,6 @@
+numpy>=1.26.0
+scipy>=1.12.0
+matplotlib>=3.8.0
+sgp4>=2.23
+spiceypy>=6.0.0
+pytest>=8.0.0
