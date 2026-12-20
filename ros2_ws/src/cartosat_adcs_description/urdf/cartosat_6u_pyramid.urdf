@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<robot name="cartosat_6u_pyramid">
+
+  <!-- 12 kg 6U Agile Spacecraft Bus matching gnc_core/constants.py 1-to-1 -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="12.0"/>
+      <inertia ixx="0.120" ixy="-0.003" ixz="0.002"
+               iyy="0.150" iyz="-0.002" izz="0.100"/>
+    </inertial>
+    <visual>
+      <geometry><box size="0.24 0.32 0.44"/></geometry>
+    </visual>
+  </link>
+
+  <!-- 4 Physical Reaction-Wheel Links & Skewed Tetrahedral Pyramid Joints (beta = 54.7356 deg) -->
+  <link name="wheel_1_link">
+    <inertial><mass value="0.25"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0004"/></inertial>
+  </link>
+  <joint name="wheel_1_joint" type="continuous">
+    <parent link="base_link"/><child link="wheel_1_link"/>
+    <origin xyz="0.06 0 0" rpy="0 0 0"/>
+    <axis xyz="0.81649658 0.0 0.57735027"/>
+    <limit effort="0.025" velocity="650.0"/>
+  </joint>
+
+  <link name="wheel_2_link">
+    <inertial><mass value="0.25"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0004"/></inertial>
+  </link>
+  <joint name="wheel_2_joint" type="continuous">
+    <parent link="base_link"/><child link="wheel_2_link"/>
+    <origin xyz="0 0.06 0" rpy="0 0 0"/>
+    <axis xyz="0.0 0.81649658 0.57735027"/>
+    <limit effort="0.025" velocity="650.0"/>
+  </joint>
+
+  <link name="wheel_3_link">
+    <inertial><mass value="0.25"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0004"/></inertial>
+  </link>
+  <joint name="wheel_3_joint" type="continuous">
+    <parent link="base_link"/><child link="wheel_3_link"/>
+    <origin xyz="-0.06 0 0" rpy="0 0 0"/>
+    <axis xyz="-0.81649658 0.0 0.57735027"/>
+    <limit effort="0.025" velocity="650.0"/>
+  </joint>
+
+  <link name="wheel_4_link">
+    <inertial><mass value="0.25"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0004"/></inertial>
+  </link>
+  <joint name="wheel_4_joint" type="continuous">
+    <parent link="base_link"/><child link="wheel_4_link"/>
+    <origin xyz="0 -0.06 0" rpy="0 0 0"/>
+    <axis xyz="0.0 -0.81649658 0.57735027"/>
+    <limit effort="0.025" velocity="650.0"/>
+  </joint>
+
+  <!-- Gazebo 100 Hz Onboard MEMS IMU Sensor Plugin -->
+  <gazebo reference="base_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>1</always_on>
+      <update_rate>100</update_rate>
+      <topic>/cartosat/imu</topic>
+    </sensor>
+  </gazebo>
+
+</robot>
